@@ -1,0 +1,26 @@
+# La base PostgreSQL 16 de Comptoir.
+#   docker compose up -d     démarre la base (les données restent dans le volume « donnees »)
+#   npm run db:init          crée les tables et charge les données de démonstration
+#   docker compose down      arrête la base (ajoutez -v pour effacer aussi les données)
+# Un PostgreSQL tourne déjà sur le port 5432 ? Remplacez "5432:5432" par "5433:5432"
+# et mettez le port 5433 dans DATABASE_URL (serveur/.env).
+services:
+  base:
+    image: postgres:16
+    container_name: comptoir-base
+    environment:
+      POSTGRES_USER: comptoir
+      POSTGRES_PASSWORD: comptoir
+      POSTGRES_DB: comptoir
+    ports:
+      - "5432:5432"
+    volumes:
+      - donnees:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U comptoir -d comptoir"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  donnees:

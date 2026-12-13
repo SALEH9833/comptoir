@@ -1,0 +1,8 @@
+node_modules/
+client/dist/
+serveur/.env
+*.log
+.DS_Store
+Thumbs.db
+.env
+*license*.xml

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 146" width="480" height="146">
+  <g transform="translate(10 18) rotate(-4 230 11)">
+    <path d="M44 0 10 9.4Q5 11 10 12.6L44 22z" fill="#EEE9DE"/>
+    <path d="M19 7 5 10.2Q2 11 5 11.8L19 15z" fill="#4E9C7C"/>
+    <path d="M44 0c-5 3-5 8 0 11-5 3-5 8 0 11h400V0z" fill="#86C9AD"/>
+    <rect x="44" y="7" width="400" height="8" fill="#FFFFFF" fill-opacity=".22"/>
+    <rect x="440" width="20" height="22" rx="3" fill="#6DB596"/>
+  </g>
+  <g transform="translate(18 62) rotate(2 230 11)">
+    <path d="M44 0 10 9.4Q5 11 10 12.6L44 22z" fill="#EEE9DE"/>
+    <path d="M19 7 5 10.2Q2 11 5 11.8L19 15z" fill="#4F86BE"/>
+    <path d="M44 0c-5 3-5 8 0 11-5 3-5 8 0 11h400V0z" fill="#8DBDE8"/>
+    <rect x="44" y="7" width="400" height="8" fill="#FFFFFF" fill-opacity=".22"/>
+    <rect x="440" width="20" height="22" rx="3" fill="#6EA4D8"/>
+  </g>
+  <g transform="translate(6 104) rotate(-1.5 230 11)">
+    <path d="M44 0 10 9.4Q5 11 10 12.6L44 22z" fill="#EEE9DE"/>
+    <path d="M19 7 5 10.2Q2 11 5 11.8L19 15z" fill="#776CD0"/>
+    <path d="M44 0c-5 3-5 8 0 11-5 3-5 8 0 11h400V0z" fill="#B3ACEA"/>
+    <rect x="44" y="7" width="400" height="8" fill="#FFFFFF" fill-opacity=".22"/>
+    <rect x="440" width="20" height="22" rx="3" fill="#9A91E0"/>
+  </g>
+</svg>

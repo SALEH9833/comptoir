@@ -1,0 +1,111 @@
+/* La page d'accueil : le bureau, la liste sur papier Seyès, le classeur du catalogue, la lettre aux professionnels.
+   Toutes les règles commencent par .accueil pour ne jamais toucher aux autres pages. */
+
+.accueil { background: radial-gradient(1500px 1050px at 16% -8%, #F3F7F7 0%, rgba(243, 247, 247, 0) 72%) no-repeat, radial-gradient(1500px 1100px at 34% 70%, rgba(243, 247, 247, .7) 0%, rgba(243, 247, 247, 0) 70%) no-repeat, var(--bureau); }
+.accueil .s3 { filter: drop-shadow(3px 5px 3px rgba(18, 46, 58, .22)) drop-shadow(16px 28px 28px rgba(18, 46, 58, .2)); }
+.accueil .seyes {
+  background-color: var(--papier);
+  background-image: linear-gradient(90deg, transparent 55px, rgba(43, 170, 138, .62) 55px, rgba(43, 170, 138, .62) 56.5px, transparent 56.5px), linear-gradient(rgba(108, 153, 207, .34) 1px, transparent 1px), linear-gradient(90deg, rgba(108, 153, 207, .15) 1px, transparent 1px), linear-gradient(rgba(108, 153, 207, .12) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 28px, 28px 100%, 100% 7px; background-position: 0 0, 0 -1px, -1px 0, 0 -1px;
+}
+
+/* Les lignes de la liste, alignées sur les carreaux */
+.accueil .ln { display: flex; align-items: flex-end; height: 28px; padding: 0 22px 4px 0; line-height: 1; }
+.accueil .mg { width: 56px; flex: none; display: flex; justify-content: center; align-items: flex-end; margin-inline-end: 12px; }
+.accueil .qt { width: 24px; flex: none; text-align: end; font-weight: 600; font-variant-numeric: tabular-nums; margin-inline-end: 12px; }
+.accueil .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.accueil .ld { flex: 1; min-width: 12px; margin: 0 8px 2px; border-bottom: 1.5px dotted rgba(28, 43, 75, .32); }
+.accueil .pr { font-variant-numeric: tabular-nums; font-weight: 600; min-width: 52px; text-align: right; white-space: nowrap; }
+.accueil .coche { width: 16px; height: 16px; color: #1C7A63; stroke-width: 2.3; }
+
+/* Étiquette, épingle, post-it et photo posés sur le bureau */
+.accueil .tag { position: absolute; display: flex; align-items: center; gap: 12px; padding: 9px 14px; border-radius: 14px; font-size: 13px; line-height: 1.3; white-space: nowrap; z-index: 9; }
+.accueil .pin { position: absolute; width: 1px; background: rgba(28, 43, 75, .5); z-index: 9; }
+.accueil .pin::before { content: ""; position: absolute; left: -4px; top: -4px; width: 9px; height: 9px; border-radius: 50%; background: var(--papier); box-shadow: 0 0 0 1.5px var(--encre); }
+.accueil .postit { position: absolute; padding: 20px 18px; background: linear-gradient(180deg, #D6F3E8 0%, #CBEFE1 80%, #BFE8D8 100%); box-shadow: 1px 2px 2px rgba(18, 46, 58, .1), 8px 16px 22px -10px rgba(18, 46, 58, .28); z-index: 6; }
+.accueil .photo { position: absolute; padding: 9px 9px 34px; background: #FDFEFE; box-shadow: 0 0 0 .5px rgba(18, 46, 58, .08), 1px 2px 2px rgba(18, 46, 58, .1), 10px 20px 30px -12px rgba(18, 46, 58, .34); z-index: 7; }
+
+/* Le catalogue en classeur : onglets sur le côté, lignes pointillées */
+.accueil .tr { display: flex; align-items: baseline; gap: 10px; padding: 12px 0; border-bottom: 1px solid rgba(28, 43, 75, .08); }
+.accueil .tn { font-size: 15.5px; min-width: 0; text-decoration: none; }
+.accueil .tn:hover { text-decoration: underline; }
+.accueil .tc { font-size: 12.5px; color: #5D6E78; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.accueil .pointille { flex: 1; min-width: 20px; border-bottom: 1.5px dotted rgba(28, 43, 75, .28); transform: translateY(-4px); }
+.accueil .tp { font-size: 15.5px; font-weight: 600; font-variant-numeric: tabular-nums; min-width: 58px; text-align: right; }
+.accueil .ta { align-self: center; width: 32px; height: 32px; border-radius: 50%; border: 0; background: rgba(28, 43, 75, .07); display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--encre); flex: none; }
+.accueil .ta:hover { background: var(--encre); color: #fff; }
+.accueil .onq { align-self: center; width: 32px; height: 32px; border-radius: 50%; background: #CDEFE3; color: #16624F; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; flex: none; }
+.accueil .onglet {
+  position: absolute; right: -60px; width: 68px; height: 156px; border: 0; border-radius: 0 16px 16px 0; padding: 0 0 0 8px; writing-mode: vertical-rl;
+  display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 14px; font-weight: 600; cursor: pointer; transition: right .2s ease;
+}
+.accueil .onglet:hover { right: -66px; }
+.accueil .onglet span { font-weight: 500; opacity: .8; font-variant-numeric: tabular-nums; }
+.accueil .hole { position: absolute; left: 30px; width: 20px; height: 20px; border-radius: 50%; background: var(--bureau); box-shadow: inset 1px 2px 3px rgba(18, 46, 58, .3), 0 0 0 1px rgba(18, 46, 58, .05); }
+
+/* La lettre aux professionnels */
+.accueil .lettre { position: relative; font-family: var(--police-serif); font-size: 17px; line-height: 1.62; color: #1F2D45; }
+.accueil .lettre p + p { margin-top: 14px; }
+
+/* « A list is all it takes. », « تكفي لائحة واحدة. » : plus longs que « Une liste suffit. ».
+   Le titre garde la place qu'il a en français, à gauche du bureau, sans passer sous les crayons. */
+@media (min-width: 901px) {
+  .accueil .hero .h1:lang(en) { font-size: clamp(48px, 9.5vw, 137px) !important; }
+  .accueil .hero .h1:lang(ar) { font-size: clamp(48px, 9.8vw, 141px) !important; }
+}
+
+@media (max-width: 1240px) {
+  .accueil .wide { display: none !important; }
+}
+@media (max-width: 900px) {
+  .accueil .hero { height: auto !important; padding: 96px 20px 56px; }
+  .accueil .hero > .top { left: 20px !important; right: 20px !important; top: 18px !important; padding: 0 !important; }
+  .accueil .h1 { position: static !important; font-size: clamp(52px, 12vw, 96px) !important; white-space: normal !important; line-height: 1 !important; }
+  .accueil .rcp, .accueil .sig { margin-left: 0 !important; }
+  .accueil .note { position: static !important; width: auto !important; max-width: 520px; margin-top: 20px; }
+  .accueil .sheet { position: relative !important; left: auto !important; top: auto !important; transform: none !important; width: 100% !important; height: auto !important; margin-top: 32px; padding-bottom: 12px; }
+  .accueil .acts { position: static !important; margin-top: 16px; flex-wrap: wrap; }
+  .accueil .hero .obj, .accueil .hero .tag, .accueil .hero .pin, .accueil .hero .postit, .accueil .hero .photo { display: none !important; }
+  .accueil .cat { padding: 64px 14px 56px !important; }
+  .accueil .binder { margin-right: 0 !important; }
+  .accueil .onglets { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 12px; }
+  .accueil .onglet { position: static !important; writing-mode: horizontal-tb; width: auto; height: 40px; padding: 0 16px; border-radius: 999px; flex: none; box-shadow: none !important; }
+  .accueil .pagein { padding: 32px 20px !important; }
+  .accueil .hole, .accueil .stack { display: none !important; }
+  .accueil .cgrid { grid-template-columns: minmax(0, 1fr) !important; gap: 36px !important; }
+  .accueil .tc { display: none; }
+  .accueil .pro { padding: 64px 14px 72px !important; gap: 48px !important; }
+  .accueil .lettre { transform: none !important; padding: 36px 24px 32px !important; }
+  .accueil .pro .obj { display: none !important; }
+}
+@media (max-width: 600px) { .accueil .hs2 { display: none !important; } }
+
+/* Mouvement : le bureau s'installe, puis les sections apparaissent au défilement */
+@keyframes acc-monte { from { opacity: 0; translate: 0 22px; } to { opacity: 1; translate: 0 0; } }
+@keyframes acc-feuille { from { opacity: 0; translate: 0 56px; rotate: -2.6deg; } to { opacity: 1; translate: 0 0; rotate: 0deg; } }
+@keyframes acc-ecrit { from { opacity: 0; clip-path: inset(-12px 100% -12px -12px); } to { opacity: 1; clip-path: inset(-12px -40px -12px -12px); } }
+@keyframes acc-pose { from { opacity: 0; scale: 1.07; translate: 0 -14px; } to { opacity: 1; scale: 1; translate: 0 0; } }
+@keyframes acc-colle { from { opacity: 0; rotate: 9deg; scale: 1.08; } to { opacity: 1; rotate: 0deg; scale: 1; } }
+@keyframes acc-parait { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .accueil .hero .h1 { animation: acc-monte .8s cubic-bezier(.2, .7, .2, 1) .05s both; }
+  .accueil .hero .note { animation: acc-monte .8s cubic-bezier(.2, .7, .2, 1) .22s both; }
+  .accueil .hero .sheet { animation: acc-feuille 1s cubic-bezier(.2, .7, .2, 1) .28s both; }
+  .accueil .hero .sheet > .ln { animation: acc-ecrit .45s ease-out .78s both; }
+  .accueil .hero .sheet ol .ln { animation: acc-ecrit .42s ease-out both; animation-delay: calc(1.08s + var(--n) * 85ms); }
+  .accueil .hero .sheet ol ~ .ln { animation-delay: 2s; }
+  .accueil .hero .photo { animation: acc-pose .8s cubic-bezier(.2, .7, .2, 1) .62s both; }
+  .accueil .hero > .obj { animation: acc-pose .9s cubic-bezier(.2, .7, .2, 1) both; animation-delay: var(--d, .3s); }
+  .accueil .hero .postit { animation: acc-colle .7s cubic-bezier(.2, .8, .2, 1.15) 1.3s both; }
+  .accueil .hero .acts { animation: acc-monte .7s cubic-bezier(.2, .7, .2, 1) 1.15s both; }
+  .accueil .hero .pin, .accueil .hero .tag { animation: acc-parait .6s ease-out 2.15s both; }
+}
+/* Le classeur et la lettre entrent en fondu au défilement : voir hooks/useApparitions.js et mouvement.css */
+
+@media (prefers-reduced-motion: reduce) {
+  .accueil .hero .h1, .accueil .hero .note, .accueil .hero .sheet, .accueil .hero .photo, .accueil .hero .postit, .accueil .hero .acts { animation: acc-parait .3s ease both; }
+}
+
+
+/* En arabe, la marge de la feuille passe à droite, du côté où commencent les lignes */
+[dir="rtl"] .ct .accueil .seyes { background-image: linear-gradient(270deg, transparent 55px, rgba(43, 170, 138, .62) 55px, rgba(43, 170, 138, .62) 56.5px, transparent 56.5px), linear-gradient(rgba(108, 153, 207, .34) 1px, transparent 1px), linear-gradient(90deg, rgba(108, 153, 207, .15) 1px, transparent 1px), linear-gradient(rgba(108, 153, 207, .12) 1px, transparent 1px); }

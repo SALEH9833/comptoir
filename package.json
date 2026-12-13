@@ -1,0 +1,23 @@
+{
+  "name": "comptoir",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Comptoir : boutique et back-office d'une papeterie de Safi. React + Express + PostgreSQL.",
+  "workspaces": [
+    "serveur",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,magenta \"npm run dev -w serveur\" \"npm run dev -w client\"",
+    "db:init": "npm run db:init -w serveur --",
+    "build": "npm run build -w client",
+    "start": "npm start -w serveur",
+    "test": "npm test -w serveur"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "concurrently": "10.0.6"
+  }
+}

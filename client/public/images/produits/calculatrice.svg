@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 344" width="220" height="344">
+  <defs>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3B4C55"/>
+      <stop offset="1" stop-color="#1A262C"/>
+    </linearGradient>
+    <linearGradient id="l" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#DAEFE8"/>
+      <stop offset="1" stop-color="#C0DFD4"/>
+    </linearGradient>
+    <linearGradient id="k" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4C5D66"/>
+      <stop offset="1" stop-color="#3B4B54"/>
+    </linearGradient>
+    <linearGradient id="o" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#36606A"/>
+      <stop offset="1" stop-color="#2A4E57"/>
+    </linearGradient>
+  </defs>
+  <rect width="220" height="344" rx="24" fill="url(#b)"/>
+  <rect x="1.5" y="1.5" width="217" height="341" rx="22.5" fill="none" stroke="#FFFFFF" stroke-opacity=".1"/>
+  <rect x="74" y="16" width="72" height="16" rx="3" fill="#252F35"/>
+  <path d="M92 16v16M110 16v16M128 16v16" stroke="#3A474F"/>
+  <rect x="20" y="42" width="180" height="68" rx="12" fill="#0E171B"/>
+  <rect x="28" y="50" width="164" height="52" rx="7" fill="url(#l)"/>
+  <text x="37" y="63" font-family="Menlo,Consolas,monospace" font-size="8" fill="#456A5F">DEG</text>
+  <text x="183" y="93" text-anchor="end" font-family="Menlo,Consolas,monospace" font-size="25" fill="#173A31">412,8</text>
+  <g fill="#566770">
+    <rect x="26" y="124" width="28" height="14" rx="7"/><rect x="61" y="124" width="28" height="14" rx="7"/><rect x="96" y="124" width="28" height="14" rx="7"/><rect x="131" y="124" width="28" height="14" rx="7"/><rect x="166" y="124" width="28" height="14" rx="7"/>
+    <rect x="26" y="148" width="28" height="14" rx="7"/><rect x="61" y="148" width="28" height="14" rx="7"/><rect x="96" y="148" width="28" height="14" rx="7"/><rect x="131" y="148" width="28" height="14" rx="7"/><rect x="166" y="148" width="28" height="14" rx="7"/>
+  </g>
+  <g fill="url(#k)">
+    <rect x="26" y="176" width="34" height="26" rx="8"/><rect x="70" y="176" width="34" height="26" rx="8"/><rect x="114" y="176" width="34" height="26" rx="8"/>
+    <rect x="26" y="212" width="34" height="26" rx="8"/><rect x="70" y="212" width="34" height="26" rx="8"/><rect x="114" y="212" width="34" height="26" rx="8"/>
+    <rect x="26" y="248" width="34" height="26" rx="8"/><rect x="70" y="248" width="34" height="26" rx="8"/><rect x="114" y="248" width="34" height="26" rx="8"/>
+    <rect x="26" y="284" width="34" height="26" rx="8"/><rect x="70" y="284" width="34" height="26" rx="8"/><rect x="114" y="284" width="34" height="26" rx="8"/>
+  </g>
+  <g fill="url(#o)">
+    <rect x="158" y="176" width="34" height="26" rx="8"/><rect x="158" y="212" width="34" height="26" rx="8"/><rect x="158" y="248" width="34" height="26" rx="8"/>
+  </g>
+  <rect x="158" y="284" width="34" height="26" rx="8" fill="#62CBAF"/>
+  <g font-family="-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="500" fill="#E8EFF2" text-anchor="middle">
+    <text x="43" y="194">7</text><text x="87" y="194">8</text><text x="131" y="194">9</text><text x="175" y="194">÷</text>
+    <text x="43" y="230">4</text><text x="87" y="230">5</text><text x="131" y="230">6</text><text x="175" y="230">×</text>
+    <text x="43" y="266">1</text><text x="87" y="266">2</text><text x="131" y="266">3</text><text x="175" y="266">−</text>
+    <text x="43" y="302">0</text><text x="87" y="302">,</text><text x="131" y="302">+</text>
+  </g>
+  <text x="175" y="302" font-family="-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="600" fill="#0E3A32" text-anchor="middle">=</text>
+</svg>

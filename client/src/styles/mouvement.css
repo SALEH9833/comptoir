@@ -1,0 +1,155 @@
+/* Le mouvement de Comptoir : des entrées douces qui montrent d'où vient chaque chose, rien qui gêne la lecture.
+   Toutes les animations de l'application sont ici (sauf la scène de l'accueil, dans accueil.css).
+   Quand le système demande de « Réduire les animations » (macOS, Windows, iOS), elles deviennent de simples fondus. */
+
+:root {
+  --sortie: cubic-bezier(.2, .7, .2, 1);     /* part vite, se pose en douceur */
+  --rebond: cubic-bezier(.2, .8, .2, 1.12);  /* un léger dépassement, pour ce qui « se pose » sur le bureau */
+}
+
+@keyframes mv-fondu { from { opacity: 0; } }
+@keyframes mv-fondu-sortie { to { opacity: 0; } }
+@keyframes mv-monte { from { opacity: 0; translate: 0 14px; } }
+@keyframes mv-page { from { opacity: 0; translate: 0 10px; } }
+
+/* 1. Chaque page entre en fondu, en remontant de quelques pixels (la clé du gabarit change à chaque adresse).
+      « backwards » et pas « both » : une fois arrivée, la page ne garde aucun déplacement,
+      sinon les fenêtres en position: fixed qu'elle contient se placeraient par rapport à elle et plus à l'écran. */
+.entree-page { animation: mv-page .4s var(--sortie) backwards; }
+
+/* 2. Les cartes et les lignes arrivent l'une après l'autre : 30 ms d'écart, seulement pour les 16 premières.
+      Une carte ajoutée plus tard (une nouvelle commande) entre seule : React ne recrée pas celles déjà là. */
+.cascade > * { animation: mv-monte .46s var(--sortie) backwards; }
+.cascade > :nth-child(2) { animation-delay: 30ms; }
+.cascade > :nth-child(3) { animation-delay: 60ms; }
+.cascade > :nth-child(4) { animation-delay: 90ms; }
+.cascade > :nth-child(5) { animation-delay: 120ms; }
+.cascade > :nth-child(6) { animation-delay: 150ms; }
+.cascade > :nth-child(7) { animation-delay: 180ms; }
+.cascade > :nth-child(8) { animation-delay: 210ms; }
+.cascade > :nth-child(9) { animation-delay: 240ms; }
+.cascade > :nth-child(10) { animation-delay: 270ms; }
+.cascade > :nth-child(11) { animation-delay: 300ms; }
+.cascade > :nth-child(12) { animation-delay: 330ms; }
+.cascade > :nth-child(n + 13) { animation-delay: 360ms; }
+
+.ct .tbl tbody tr { animation: mv-fondu .32s ease backwards; }
+.ct .tbl tbody tr:nth-child(2) { animation-delay: 20ms; }
+.ct .tbl tbody tr:nth-child(3) { animation-delay: 40ms; }
+.ct .tbl tbody tr:nth-child(4) { animation-delay: 60ms; }
+.ct .tbl tbody tr:nth-child(5) { animation-delay: 80ms; }
+.ct .tbl tbody tr:nth-child(6) { animation-delay: 100ms; }
+.ct .tbl tbody tr:nth-child(7) { animation-delay: 120ms; }
+.ct .tbl tbody tr:nth-child(8) { animation-delay: 140ms; }
+.ct .tbl tbody tr:nth-child(n + 9) { animation-delay: 160ms; }
+
+/* 3. Fenêtres, panneaux et menus */
+.voile { animation: mv-fondu .18s ease both; }
+.voile.sort { animation: mv-fondu-sortie .18s ease both; }
+.modale { animation: mv-modale .3s var(--rebond) both; }
+.voile.sort .modale { animation: mv-modale-sortie .18s ease both; }
+@keyframes mv-modale { from { opacity: 0; scale: .96; translate: 0 12px; } }
+@keyframes mv-modale-sortie { to { opacity: 0; scale: .98; translate: 0 8px; } }
+
+.cote { animation: mv-glisse .34s var(--sortie) both; }
+@keyframes mv-glisse { from { opacity: 0; translate: 28px 0; } }
+[dir="rtl"] .cote { animation-name: mv-glisse-rtl; }
+@keyframes mv-glisse-rtl { from { opacity: 0; translate: -28px 0; } }
+
+.flottant { animation: mv-pop .22s var(--sortie) both; }
+@keyframes mv-pop { from { opacity: 0; scale: .97; translate: 0 -8px; } }
+
+/* 4. Le petit message en bas de l'écran : il monte, puis s'efface */
+.toast { animation: mv-toast .34s var(--rebond) both; }
+.toast.sort { animation: mv-toast-sortie .22s ease both; }
+@keyframes mv-toast { from { opacity: 0; translate: 0 18px; scale: .96; } }
+@keyframes mv-toast-sortie { to { opacity: 0; translate: 0 10px; } }
+
+/* 5. Les boutons répondent au doigt : ils s'enfoncent un peu, et le bouton principal se soulève au survol */
+.ct .btn { transition: background-color .18s, box-shadow .2s, color .18s, translate .2s var(--sortie), scale .12s; }
+.ct .btn:active:not(:disabled) { scale: .97; }
+.ct .b-ink:hover:not(:disabled) { translate: 0 -1px; box-shadow: 0 10px 22px -10px rgba(28, 43, 75, .6); }
+.ct .b-paper:hover:not(:disabled) { translate: 0 -1px; }
+.ct .panel.clic, .ct a.panel { transition: translate .25s var(--sortie), box-shadow .25s; }
+.ct .panel.clic:hover, .ct a.panel:hover { translate: 0 -2px; box-shadow: 0 0 0 .5px rgba(18, 46, 58, .1), 0 18px 40px -22px rgba(18, 46, 58, .4); }
+.ct .tbl tr.clic { transition: background-color .15s; }
+
+/* Les interrupteurs et les segments glissent au lieu de sauter */
+.ct .seg > * { transition: background-color .2s, box-shadow .2s, color .2s; }
+
+/* 6. Un compteur qui change « saute » (le panier de la boutique, les pastilles du menu) */
+.bond { animation: mv-bond .45s var(--rebond); }
+@keyframes mv-bond { 0% { scale: 1; } 35% { scale: 1.3; } 100% { scale: 1; } }
+
+/* Le chiffre d'un compteur de quantité change : il descend en place (la clé React change avec la valeur) */
+.pas b { animation: mv-chiffre .24s var(--sortie) backwards; }
+@keyframes mv-chiffre { from { opacity: 0; translate: 0 -7px; } }
+
+/* 7. Les graphiques se dessinent : la courbe se trace, les barres poussent, les jauges se remplissent */
+.trace-courbe { stroke-dasharray: 1; animation: mv-trace 1.2s .15s var(--sortie) both; }
+@keyframes mv-trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.aire-courbe { animation: mv-fondu .9s .55s ease both; }
+.barre-svg { transform-box: fill-box; transform-origin: 50% 100%; animation: mv-pousse .7s var(--sortie) both; }
+@keyframes mv-pousse { from { scale: 1 0; } }
+.ct .bar > span { animation: mv-largeur .8s .1s var(--sortie) both; }
+@keyframes mv-largeur { from { width: 0; } }
+
+/* 8. Ce qui entre dans l'écran en défilant (voir hooks/useApparitions.js) : seulement si le script a pris la main */
+.apparitions [data-apparait] { opacity: 0; translate: 0 26px; transition: opacity .7s var(--sortie), translate .7s var(--sortie); }
+.apparitions [data-apparait].vu { opacity: 1; translate: none; }
+
+/* 9. Le chargement : un squelette qui luit plutôt qu'un écran blanc */
+.chargement { animation: mv-fondu .3s .15s ease both; }
+
+/* 10. L'entrée de chaque page de la boutique : comme sur l'accueil, les objets se posent sur le bureau,
+       les feuilles glissent en place, les tampons s'impriment. */
+@keyframes mv-feuille { from { opacity: 0; translate: 0 44px; rotate: -1.8deg; } }
+@keyframes mv-pose { from { opacity: 0; scale: 1.06; translate: 0 -14px; } }
+@keyframes mv-tampon { from { opacity: 0; scale: 1.7; rotate: -14deg; } 60% { opacity: 1; } }
+@keyframes mv-cote { from { opacity: 0; translate: -18px 0; } }
+
+.ct .obj { animation: mv-pose .9s var(--sortie) .3s backwards; }
+.cat-tete, .compte-h1, .pro-h1, .merci-h1, .liste-h1 { animation: mv-monte .6s var(--sortie) backwards; }
+.cat-cote, .compte-cote, .compte-nav { animation: mv-cote .55s var(--sortie) .12s backwards; }
+.fiche-pose { animation: mv-pose .9s var(--sortie) .1s backwards; }
+.fiche-carte { animation: mv-feuille .8s var(--sortie) .05s backwards; }
+.fiche-tirages > * { animation: mv-monte .5s var(--sortie) backwards; }
+.fiche-tirages > :nth-child(2) { animation-delay: 80ms; }
+.fiche-tirages > :nth-child(3) { animation-delay: 160ms; }
+.fiche-bas, .fiche-avec { animation: mv-monte .6s var(--sortie) .3s backwards; }
+.porte-bloc { animation: mv-pose .9s var(--sortie) .05s backwards; }
+.liste-cote > * { animation: mv-monte .55s var(--sortie) backwards; }
+.liste-cote > :nth-child(2) { animation-delay: 90ms; }
+.liste-cote > :nth-child(3) { animation-delay: 180ms; }
+.liste-vide-feuille, .bdc-bon, .merci-feuille, .compte-liste-feuille { animation: mv-feuille .85s var(--sortie) .05s backwards; }
+.bdc-copie, .merci-copie { animation: mv-fondu .6s ease .5s backwards; }
+.bdc-ticket { animation: mv-monte .7s var(--sortie) .3s backwards; }
+.bdc-cachet, .merci-ok { animation: mv-tampon .6s var(--rebond) .7s backwards; }
+.guichet-panneau, .suivi-form, .pro-form, .introuvable { animation: mv-monte .6s var(--sortie) .05s backwards; }
+.compte-grille > *, .suivi-grille > *, .pro-grille > * { animation: mv-monte .55s var(--sortie) .1s backwards; }
+
+/* 11. L'arabe se lit de droite à gauche : les flèches se retournent, et l'espacement serré des titres
+       (pensé pour le latin) est remis à zéro, sinon les lettres arabes se détachent les unes des autres. */
+[dir="rtl"] .i-sens { scale: -1 1; }
+[dir="rtl"] .ct, [dir="rtl"] .ct * { letter-spacing: 0 !important; }
+:lang(ar) .ct, .ct:lang(ar) { font-family: "IBM Plex Sans Arabic", -apple-system, "Segoe UI", system-ui, sans-serif; }
+:lang(ar) .ct .serif, .ct:lang(ar) .serif { font-family: "IBM Plex Sans Arabic", "Newsreader", serif; font-style: normal !important; }
+/* Les noms des produits restent en français : sur une page en arabe, ils se lisent de gauche à droite
+   et se coupent par la fin (« Cahier 96 pages gr… »), pas par le début (« …es grands carreaux »). */
+[dir="rtl"] .ct a.nm, [dir="rtl"] .ct a.pb-nm, [dir="rtl"] .ct .pb-vague, [dir="rtl"] .ct b.ell { unicode-bidi: plaintext; text-align: right; }
+
+/* Réduire les animations : on garde des fondus courts, sans aucun déplacement */
+@media (prefers-reduced-motion: reduce) {
+  .entree-page, .cascade > *, .ct .tbl tbody tr, .modale, .voile.sort .modale, .cote, .flottant, .toast, .toast.sort,
+  .ct .obj, .cat-tete, .compte-h1, .pro-h1, .merci-h1, .liste-h1, .cat-cote, .compte-cote, .compte-nav, .fiche-pose, .fiche-carte, .fiche-tirages > *,
+  .fiche-bas, .fiche-avec, .porte-bloc, .liste-cote > *, .liste-vide-feuille, .bdc-bon, .merci-feuille, .compte-liste-feuille, .bdc-copie, .merci-copie,
+  .bdc-ticket, .bdc-cachet, .merci-ok, .guichet-panneau, .suivi-form, .pro-form, .introuvable, .compte-grille > *, .suivi-grille > *, .pro-grille > * {
+    animation-name: mv-fondu !important; animation-duration: .2s !important; animation-delay: 0s !important;
+  }
+  .voile.sort .modale, .toast.sort { animation-name: mv-fondu-sortie !important; }
+  .ct .btn, .ct .panel.clic, .ct a.panel { transition: background-color .15s, box-shadow .15s, color .15s; }
+  .ct .btn:active:not(:disabled), .ct .b-ink:hover:not(:disabled), .ct .b-paper:hover:not(:disabled), .ct .panel.clic:hover, .ct a.panel:hover { translate: none; scale: none; }
+  .bond, .trace-courbe, .barre-svg, .ct .bar > span { animation: none; }
+  .aire-courbe { animation-delay: 0s; }
+  .apparitions [data-apparait] { translate: none; transition-duration: .3s; }
+}

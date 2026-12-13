@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 392" width="300" height="392">
+  <defs>
+    <linearGradient id="cv" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#AEE8D8"/>
+      <stop offset="1" stop-color="#80D1BB"/>
+    </linearGradient>
+    <linearGradient id="sp" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5BB89B"/>
+      <stop offset="1" stop-color="#6CC5A9"/>
+    </linearGradient>
+    <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".3"/>
+      <stop offset=".5" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="5" y="5" width="295" height="387" rx="6" fill="#EEF3F5"/>
+  <path d="M297 16v364M290 389H20" stroke="#D2DCE1"/>
+  <rect width="294" height="386" rx="6" fill="url(#cv)"/>
+  <path d="M6 0h28v386H6a6 6 0 0 1-6-6V6a6 6 0 0 1 6-6z" fill="url(#sp)"/>
+  <path d="M34.5 0v386" stroke="#FFFFFF" stroke-opacity=".45"/>
+  <rect x="15" y="104" width="5" height="30" rx="2.5" fill="#E4ECEF"/>
+  <rect x="15" y="252" width="5" height="30" rx="2.5" fill="#E4ECEF"/>
+  <rect x="86" y="58" width="170" height="104" rx="8" fill="#FBFDFE"/>
+  <path d="M86 66a8 8 0 0 1 8-8h154a8 8 0 0 1 8 8v18H86z" fill="#D4F1E8"/>
+  <text x="171" y="76" text-anchor="middle" font-family="-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="2.4" fill="#2B8B70">CAHIER</text>
+  <path d="M100 110h142M100 128h142M100 146h88" stroke="#BEDFD5" stroke-width="1.2"/>
+  <text x="164" y="356" text-anchor="middle" font-family="-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="10" font-weight="600" letter-spacing="1.6" fill="#FFFFFF" fill-opacity=".95">192 PAGES · GRANDS CARREAUX</text>
+  <rect width="294" height="386" rx="6" fill="url(#gl)"/>
+</svg>
